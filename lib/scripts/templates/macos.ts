@@ -118,7 +118,7 @@ ${targetCommit ? `# Using specific commit due to CI build failure on latest
 git checkout ${targetCommit} || handle_error 1 "Failed to checkout commit ${targetCommit.substring(0, 7)}"` : `git checkout develop
 git pull origin develop`}
 git submodule update --init
-cd JUCE && git checkout juce6 && cd ..
+cd JUCE && git checkout -B juce6 HEAD && cd ..
 
 success "Git setup complete"
 `}
@@ -200,7 +200,7 @@ fi
 cd JUCE
 BRANCH=$(git branch --show-current)
 if [ "$BRANCH" != "juce6" ]; then
-    git checkout juce6
+    git checkout -B juce6 HEAD
 fi
 cd "$HISE_PATH"
 
