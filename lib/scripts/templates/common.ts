@@ -478,7 +478,7 @@ step "Updating submodules..."
 git submodule update --init || handle_error 1 "Failed to update submodules"
 
 step "Switching JUCE to juce6 branch..."
-cd JUCE && git checkout juce6 && cd ..
+cd JUCE && git checkout -B juce6 HEAD && cd ..
 
 success "Repository updated"`;
 }
@@ -504,7 +504,7 @@ if ($LASTEXITCODE -ne 0) { Handle-Error 1 "Failed to update submodules" }
 
 Write-Step "Switching JUCE to juce6 branch..."
 Set-Location JUCE
-git checkout juce6
+git checkout -B juce6 HEAD
 Set-Location $HISE_PATH
 
 Write-Success "Repository updated"`;
@@ -782,7 +782,7 @@ step "Initializing submodules..."
 git submodule update --init || handle_error 2 "Failed to initialize submodules"
 
 step "Switching JUCE to juce6 branch..."
-cd JUCE && git checkout juce6 && cd ..
+cd JUCE && git checkout -B juce6 HEAD && cd ..
 
 success "HISE repository cloned"`;
 }
@@ -807,7 +807,7 @@ if ($LASTEXITCODE -ne 0) { Handle-Error 2 "Failed to initialize submodules" }
 
 Write-Step "Switching JUCE to juce6 branch..."
 Set-Location JUCE
-git checkout juce6
+git checkout -B juce6 HEAD
 Set-Location "$HISE_PATH"
 
 Write-Success "HISE repository cloned"`;
@@ -836,7 +836,7 @@ step "Updating submodules..."
 git submodule update --init || handle_error 1 "Failed to update submodules"
 
 step "Switching JUCE to juce6 branch..."
-cd JUCE && git checkout juce6 && cd ..
+cd JUCE && git checkout -B juce6 HEAD && cd ..
 
 success "Repository updated to commit ${targetCommit.substring(0, 7)}"`;
   }
@@ -857,7 +857,7 @@ step "Updating submodules..."
 git submodule update --init || handle_error 1 "Failed to update submodules"
 
 step "Switching JUCE to juce6 branch..."
-cd JUCE && git checkout juce6 && cd ..
+cd JUCE && git checkout -B juce6 HEAD && cd ..
 
 success "Repository updated"`;
 }
@@ -889,7 +889,7 @@ if ($LASTEXITCODE -ne 0) { Handle-Error 1 "Failed to update submodules" }
 
 Write-Step "Switching JUCE to juce6 branch..."
 Set-Location JUCE
-git checkout juce6
+git checkout -B juce6 HEAD
 Set-Location $HISE_PATH
 
 Write-Success "Repository updated to commit ${targetCommit.substring(0, 7)}"`;
@@ -916,7 +916,7 @@ if ($LASTEXITCODE -ne 0) { Handle-Error 1 "Failed to update submodules" }
 
 Write-Step "Switching JUCE to juce6 branch..."
 Set-Location JUCE
-git checkout juce6
+git checkout -B juce6 HEAD
 Set-Location $HISE_PATH
 
 Write-Success "Repository updated"`;

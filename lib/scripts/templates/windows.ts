@@ -117,7 +117,7 @@ if ($LASTEXITCODE -ne 0) { Handle-Error 2 "Failed to checkout commit ${targetCom
 git pull origin develop`}
 git submodule update --init
 Set-Location JUCE
-git checkout juce6
+git checkout -B juce6 HEAD
 Set-Location $HISE_PATH
 
 Write-Success "Git setup complete"
@@ -233,7 +233,7 @@ if (-not (Test-Path "$HISE_PATH\\JUCE\\modules")) {
 Set-Location "$HISE_PATH\\JUCE"
 $branch = git branch --show-current
 if ($branch -ne "juce6") {
-    git checkout juce6
+    git checkout -B juce6 HEAD
 }
 Set-Location $HISE_PATH
 
